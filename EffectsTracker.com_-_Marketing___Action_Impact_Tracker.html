@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EffectsTracker.com — Know the Exact Impact of Every Action</title>
+  <meta name="description" content="Log a marketing campaign, price change, or product update and instantly visualize the before-and-after effect on your metrics." />
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0f172a',
+              muted: '#64748b',
+              border: '#e5e7eb',
+              surface: '#ffffff',
+              canvas: '#fafafa',
+            }
+          },
+          boxShadow: {
+            'subtle': '0 1px 2px 0 rgba(0, 0, 0, 0.04)',
+            'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 1px 3px 0 rgba(15, 23, 42, 0.03)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #fafafa;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle grid background for hero */
+    .bg-grid-pattern {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(226, 232, 240, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.45) 1px, transparent 1px);
+    }
+
+    /* Custom scrollbar for clean tables */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Number input clean look */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body class="font-sans selection:bg-slate-900 selection:text-white">
+
+  <!-- ==================== TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-gray-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center shadow-subtle group-hover:bg-slate-800 transition-colors">
+          <!-- Minimalist Impact Bar Icon -->
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="20" x2="6" y2="14" class="text-slate-400" />
+            <line x1="12" y1="20" x2="12" y2="10" class="text-slate-300" />
+            <line x1="18" y1="20" x2="18" y2="4" class="text-emerald-400" />
+          </svg>
+        </div>
+        <div class="flex items-baseline gap-1">
+          <span class="font-semibold tracking-tight text-slate-900 text-base sm:text-lg">EffectsTracker</span>
+          <span class="text-xs font-medium text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded-md">.com</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#live-tool" class="hover:text-slate-900 transition-colors">Live Tool</a>
+        <a href="#how-it-works" class="hover:text-slate-900 transition-colors">How it works</a>
+        <a href="#pricing" class="hover:text-slate-900 transition-colors">Pricing</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-3">
+        <button onclick="openSavedDrawers()" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-gray-200 hover:border-gray-300 px-3 py-2 rounded-lg transition-all shadow-subtle">
+          <span>Saved</span>
+          <span id="nav-saved-count" class="bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded-full text-[11px] font-semibold">0/3</span>
+        </button>
+        <a href="#live-tool" class="inline-flex items-center justify-center text-xs sm:text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 px-3.5 sm:px-4 py-2 rounded-lg transition-all shadow-subtle">
+          Start Tracking Free
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative overflow-hidden border-b border-gray-200/80 bg-white bg-grid-pattern">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-20 text-center">
+      <!-- Pill Badge -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-gray-200 text-xs font-medium text-slate-600 mb-6 shadow-subtle">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Simple Before &amp; After Impact Analytics</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="text-3xl sm:text-5xl md:text-[54px] font-bold tracking-tight text-slate-900 leading-[1.12] max-w-3xl mx-auto">
+        Know the exact impact of every marketing &amp; product move.
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        Log a change—like a price update, ad campaign, or SEO tweak—and instantly visualize the before-and-after effect on your traffic, signups, or revenue.
+      </p>
+
+      <!-- Instant Demo Preset Switcher -->
+      <div class="mt-9">
+        <p class="text-xs font-medium uppercase tracking-wider text-slate-400 mb-3">
+          Try an instant example in the live tool below:
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button onclick="loadPreset('instagram')" id="preset-btn-instagram" class="preset-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-900 text-white border border-slate-900 shadow-subtle transition-all">
+            <span>📸 Instagram Ad Campaign</span>
+          </button>
+          <button onclick="loadPreset('pricing')" id="preset-btn-pricing" class="preset-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white text-slate-700 border border-gray-200 hover:border-gray-300 hover:bg-slate-50 shadow-subtle transition-all">
+            <span>💳 Pricing Page Redesign</span>
+          </button>
+          <button onclick="loadPreset('seo')" id="preset-btn-seo" class="preset-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white text-slate-700 border border-gray-200 hover:border-gray-300 hover:bg-slate-50 shadow-subtle transition-all">
+            <span>✍️ SEO Blog Launch</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CORE INTERACTIVE TOOL ==================== -->
+  <main id="live-tool" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    
+    <!-- Top Bar of Tool: Saved Trackers & Quick Actions -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-lg font-semibold text-slate-900 tracking-tight">Impact Workspace</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Edit the action or numbers below — your impact chart updates automatically.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="resetToBlank()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-600 bg-white border border-gray-200 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors shadow-subtle">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          New Blank Tracker
+        </button>
+        <button onclick="saveCurrentTracker()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors shadow-subtle">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          Save Effect (<span id="btn-saved-count">0/3</span> Free)
+        </button>
+      </div>
+    </div>
+
+    <!-- Saved Trackers Bar (Visible when user has saved items) -->
+    <div id="saved-trackers-bar" class="hidden mb-6 p-3 bg-white border border-gray-200 rounded-xl shadow-subtle">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-xs font-medium text-slate-500">
+          <span>Your Saved Trackers:</span>
+        </div>
+        <div id="saved-trackers-list" class="flex flex-wrap items-center gap-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Main 12-Column Grid: Left Configuration & Data (5 cols) | Right Visual Results (7 cols) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT PANEL: Action Setup & Data Input -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <!-- Card 1: Action Details -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5 sm:p-6 shadow-card">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">1. The Action / Change</span>
+            <span class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">Event Marker</span>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Action Title -->
+            <div>
+              <label for="action-title" class="block text-xs font-medium text-slate-700 mb-1.5">What did you change or launch?</label>
+              <input type="text" id="action-title" value="Instagram Reels Ad Campaign" oninput="recalculate()"
+                placeholder="e.g., Lowered price to $19, New homepage..."
+                class="w-full px-3.5 py-2 text-sm text-slate-900 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 transition-all" />
+            </div>
+
+            <!-- Metric Name & Unit Row -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="col-span-2">
+                <label for="metric-name" class="block text-xs font-medium text-slate-700 mb-1.5">Metric Measured</label>
+                <input type="text" id="metric-name" value="Daily Store Visitors" oninput="recalculate()"
+                  placeholder="e.g., Revenue, Signups, Clicks"
+                  class="w-full px-3.5 py-2 text-sm text-slate-900 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 transition-all" />
+              </div>
+              <div>
+                <label for="metric-unit" class="block text-xs font-medium text-slate-700 mb-1.5">Unit</label>
+                <select id="metric-unit" onchange="recalculate()"
+                  class="w-full px-2.5 py-2 text-sm text-slate-900 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 transition-all">
+                  <option value="number">123 (Num)</option>
+                  <option value="$">$ (USD)</option>
+                  <option value="€">€ (EUR)</option>
+                  <option value="%">% (Rate)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Period Label Type -->
+            <div>
+              <label for="period-label" class="block text-xs font-medium text-slate-700 mb-1.5">Time Interval</label>
+              <select id="period-label" onchange="recalculate()"
+                class="w-full px-3 py-2 text-sm text-slate-900 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 transition-all">
+                <option value="Day">Daily (Day 1, Day 2...)</option>
+                <option value="Week">Weekly (Week 1, Week 2...)</option>
+                <option value="Month">Monthly (Month 1, Month 2...)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Before & After Data Input -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5 sm:p-6 shadow-card">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">2. Before &amp; After Numbers</span>
+            <button onclick="toggleBulkPaste()" class="text-xs font-medium text-indigo-600 hover:text-indigo-700 transition-colors">
+              Quick Paste Numbers
+            </button>
+          </div>
+
+          <!-- Optional Bulk Paste Drawer -->
+          <div id="bulk-paste-box" class="hidden mb-4 p-3.5 bg-slate-50 border border-gray-200 rounded-lg space-y-3">
+            <p class="text-xs text-slate-600">Paste comma-separated numbers for quick setup:</p>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">Before Action (comma-separated)</label>
+              <input type="text" id="bulk-before" placeholder="e.g. 120, 135, 118, 129" class="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">After Action (comma-separated)</label>
+              <input type="text" id="bulk-after" placeholder="e.g. 180, 210, 195, 225" class="w-full px-2.5 py-1.5 text-xs bg-white border border-gray-200 rounded-md" />
+            </div>
+            <div class="flex justify-end gap-2">
+              <button onclick="toggleBulkPaste()" class="px-2.5 py-1 text-xs text-slate-600 hover:text-slate-900">Cancel</button>
+              <button onclick="applyBulkPaste()" class="px-3 py-1 text-xs font-medium bg-slate-900 text-white rounded-md hover:bg-slate-800">Apply Data</button>
+            </div>
+          </div>
+
+          <!-- Two Column Split: Before vs After Lists -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <!-- BEFORE COLUMN -->
+            <div class="bg-slate-50/70 border border-gray-200/80 rounded-lg p-3">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+                  <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                  Before Action
+                </span>
+                <button onclick="addDataPoint('before')" class="text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-gray-200 px-2 py-0.5 rounded shadow-subtle">
+                  + Add
+                </button>
+              </div>
+              <div id="before-inputs-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                <!-- Dynamic inputs -->
+              </div>
+            </div>
+
+            <!-- AFTER COLUMN -->
+            <div class="bg-emerald-50/40 border border-emerald-200/70 rounded-lg p-3">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-900">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  After Action
+                </span>
+                <button onclick="addDataPoint('after')" class="text-xs font-medium text-emerald-800 hover:text-emerald-950 bg-white border border-emerald-200 px-2 py-0.5 rounded shadow-subtle">
+                  + Add
+                </button>
+              </div>
+              <div id="after-inputs-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                <!-- Dynamic inputs -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: Real-Time Results & Visualization -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Results Card -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5 sm:p-7 shadow-card">
+          
+          <!-- Header with Action Title & Verdict Badge -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-gray-100">
+            <div>
+              <div class="flex items-center gap-2 text-xs font-medium text-slate-400 mb-1">
+                <span>IMPACT REPORT</span>
+                <span>•</span>
+                <span id="display-metric-name" class="text-slate-600">Daily Store Visitors</span>
+              </div>
+              <h3 id="display-action-title" class="text-xl font-bold text-slate-900 tracking-tight">
+                Instagram Reels Ad Campaign
+              </h3>
+            </div>
+            <div id="verdict-badge" class="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span>🚀 Strong Positive Effect</span>
+            </div>
+          </div>
+
+          <!-- 3 Crisp KPI Summary Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 my-6">
+            <!-- Before Avg -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-gray-200/80">
+              <p class="text-xs font-medium text-slate-500">Before Average</p>
+              <p id="kpi-before" class="mt-1.5 text-2xl font-bold text-slate-800 tracking-tight">142</p>
+              <p id="kpi-before-sub" class="mt-1 text-[11px] text-slate-400">Across 5 days</p>
+            </div>
+
+            <!-- After Avg -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-gray-200/80">
+              <p class="text-xs font-medium text-slate-500">After Average</p>
+              <p id="kpi-after" class="mt-1.5 text-2xl font-bold text-slate-900 tracking-tight">218</p>
+              <p id="kpi-after-sub" class="mt-1 text-[11px] text-slate-400">Across 5 days</p>
+            </div>
+
+            <!-- Net Effect -->
+            <div id="kpi-effect-card" class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+              <p id="kpi-effect-label" class="text-xs font-medium text-emerald-800">Net Effect</p>
+              <p id="kpi-effect-pct" class="mt-1.5 text-2xl font-bold text-emerald-600 tracking-tight">+53.5%</p>
+              <p id="kpi-effect-abs" class="mt-1 text-[11px] font-medium text-emerald-700">+76 per day avg</p>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Bar & Split Chart -->
+          <div class="mt-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold text-slate-700">Before vs. After Timeline</span>
+              <div class="flex items-center gap-4 text-xs text-slate-500">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-slate-300"></span> Before
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span id="legend-after-dot" class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> After
+                </span>
+              </div>
+            </div>
+
+            <!-- Chart Container -->
+            <div class="relative w-full bg-slate-50/50 border border-gray-200/80 rounded-xl p-4">
+              <div id="chart-container" class="w-full h-64">
+                <!-- Responsive SVG Chart injected here -->
+              </div>
+              <!-- Hover Tooltip -->
+              <div id="chart-tooltip" class="pointer-events-none hidden absolute z-20 bg-slate-900 text-white text-xs rounded-lg px-3 py-2 shadow-lg transition-opacity">
+                <div id="tooltip-label" class="text-slate-400 text-[11px]">Day 1</div>
+                <div id="tooltip-value" class="font-semibold text-sm mt-0.5">140</div>
+                <div id="tooltip-phase" class="text-[10px] uppercase tracking-wider mt-0.5 text-emerald-400">After Action</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plain-English Takeaway & Copy Report Button -->
+          <div class="mt-6 pt-5 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p id="plain-summary" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Following <strong class="text-slate-900">Instagram Reels Ad Campaign</strong>, your average increased from <strong class="text-slate-900">142</strong> to <strong class="text-slate-900">218</strong> (<span class="text-emerald-600 font-semibold">+53.5%</span>).
+            </p>
+
+            <button onclick="copySummaryReport()" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-medium bg-white border border-gray-200 text-slate-800 hover:bg-slate-50 hover:border-gray-300 transition-all shadow-subtle">
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy Summary Report</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==================== HOW IT WORKS (3 STEPS) ==================== -->
+  <section id="how-it-works" class="border-t border-gray-200/80 bg-white py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">How It Works</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          Stop guessing if your marketing worked.
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-600">
+          Complex analytics tools bury you in hundreds of charts. EffectsTracker isolates one action at a time so you get a crystal-clear answer in seconds.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Step 1 -->
+        <div class="p-6 rounded-xl bg-slate-50/70 border border-gray-200/80">
+          <div class="w-9 h-9 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-sm font-bold text-slate-900 shadow-subtle mb-4">
+            1
+          </div>
+          <h3 class="text-base font-semibold text-slate-900">Log your move</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Name the exact change you made—whether it's a new ad campaign, a price increase, an email blast, or a landing page redesign.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="p-6 rounded-xl bg-slate-50/70 border border-gray-200/80">
+          <div class="w-9 h-9 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-sm font-bold text-slate-900 shadow-subtle mb-4">
+            2
+          </div>
+          <h3 class="text-base font-semibold text-slate-900">Add before &amp; after numbers</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Enter or paste your daily or weekly numbers from before the change and after the change. No complex integrations required.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="p-6 rounded-xl bg-slate-50/70 border border-gray-200/80">
+          <div class="w-9 h-9 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-sm font-bold text-slate-900 shadow-subtle mb-4">
+            3
+          </div>
+          <h3 class="text-base font-semibold text-slate-900">Get instant proof of impact</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Instantly see your percentage lift, average gain, and a clean visual timeline ready to share with your team or clients.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRICING SECTION (MONETIZATION READY) ==================== -->
+  <section id="pricing" class="border-t border-gray-200/80 bg-[#fafafa] py-16 sm:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Simple Pricing</span>
+        <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-slate-900">
+          Start free. Upgrade when you scale.
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-600">
+          Track your first 3 actions completely free. Upgrade to Pro for unlimited effect tracking, client exports, and automated integrations.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        
+        <!-- Starter Tier -->
+        <div class="bg-white border border-gray-200 rounded-2xl p-7 sm:p-8 shadow-subtle flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-semibold text-slate-900">Starter</h3>
+              <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">Free forever</span>
+            </div>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="text-4xl font-bold tracking-tight text-slate-900">$0</span>
+              <span class="text-sm text-slate-500">/ month</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-600">
+              Perfect for solo founders testing their first marketing or product changes.
+            </p>
+
+            <ul class="mt-6 space-y-3 text-sm text-slate-700">
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Up to <strong>3 saved effect trackers</strong></span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Before &amp; after visual impact charts</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>One-click text summary reports</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>No account required to test</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="#live-tool" class="mt-8 w-full inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-sm font-medium text-slate-900 bg-white border border-gray-300 hover:bg-slate-50 transition-colors">
+            Use Free Tool
+          </a>
+        </div>
+
+        <!-- Pro Tier -->
+        <div class="bg-white border-2 border-slate-900 rounded-2xl p-7 sm:p-8 shadow-card flex flex-col justify-between relative">
+          <div class="absolute -top-3 right-6 bg-slate-900 text-white text-[11px] font-semibold uppercase tracking-wider px-3 py-0.5 rounded-full">
+            Most Popular
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-semibold text-slate-900">Pro</h3>
+              <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">For Growth &amp; Agencies</span>
+            </div>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="text-4xl font-bold tracking-tight text-slate-900">$12</span>
+              <span class="text-sm text-slate-500">/ month</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-600">
+              For businesses, marketers, and agencies tracking ongoing campaigns and client wins.
+            </p>
+
+            <ul class="mt-6 space-y-3 text-sm text-slate-700">
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Unlimited</strong> saved effect trackers</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>White-label PDF &amp; CSV client exports</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Shareable live public report links</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <span>Google Analytics &amp; Stripe sync <span class="text-[11px] text-indigo-600 font-medium">(Early Access)</span></span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openProModal('pricing')" class="mt-8 w-full inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 transition-colors shadow-subtle">
+            Get Pro Access
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MINIMAL FOOTER ==================== -->
+  <footer class="border-t border-gray-200 bg-white py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-md bg-slate-900 text-white flex items-center justify-center text-xs font-bold">
+          E
+        </div>
+        <span class="text-sm font-semibold text-slate-900">EffectsTracker.com</span>
+      </div>
+
+      <p class="text-xs text-slate-500">
+        &copy; <span id="footer-year"></span> EffectsTracker.com. Built for clear, data-backed decisions.
+      </p>
+
+      <div class="flex items-center gap-5 text-xs text-slate-500">
+        <a href="#live-tool" class="hover:text-slate-900 transition-colors">Tool</a>
+        <a href="#how-it-works" class="hover:text-slate-900 transition-colors">How it works</a>
+        <a href="#pricing" class="hover:text-slate-900 transition-colors">Pricing</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== UPGRADE TO PRO MODAL (PAYWALL / WAITLIST) ==================== -->
+  <div id="pro-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div class="bg-white border border-gray-200 rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative animate-fade-in">
+      <button onclick="closeProModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1 rounded-lg">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center mb-4">
+        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      </div>
+
+      <h3 id="pro-modal-title" class="text-xl font-bold text-slate-900">Upgrade to EffectsTracker Pro</h3>
+      <p id="pro-modal-desc" class="mt-2 text-sm text-slate-600 leading-relaxed">
+        You've reached the 3-tracker limit on the Free plan. Unlock unlimited trackers, CSV/PDF exports, and live client links for just <strong>$12/month</strong>.
+      </p>
+
+      <!-- Ready-to-connect Checkout / Early Access Form -->
+      <form onsubmit="handleProSubmit(event)" class="mt-5 space-y-3">
+        <div>
+          <label for="pro-email" class="block text-xs font-medium text-slate-700 mb-1">Work Email</label>
+          <input type="email" id="pro-email" required placeholder="you@company.com"
+            class="w-full px-3.5 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900" />
+        </div>
+        <button type="submit" class="w-full py-2.5 px-4 rounded-lg text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 transition-colors shadow-subtle">
+          Continue to Pro ($12/mo) &rarr;
+        </button>
+      </form>
+
+      <p class="mt-3 text-[11px] text-center text-slate-400">
+        Cancel anytime in 1 click. Instant access.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 border border-slate-800">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // Set current year in footer
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // Application State
+    let state = {
+      id: null,
+      title: 'Instagram Reels Ad Campaign',
+      metricName: 'Daily Store Visitors',
+      unit: 'number',
+      interval: 'Day',
+      before: [132, 145, 138, 151, 144],
+      after: [198, 215, 224, 210, 243]
+    };
+
+    // Preset Scenarios for 1-Click Demo
+    const PRESETS = {
+      instagram: {
+        title: 'Instagram Reels Ad Campaign',
+        metricName: 'Daily Store Visitors',
+        unit: 'number',
+        interval: 'Day',
+        before: [132, 145, 138, 151, 144],
+        after: [198, 215, 224, 210, 243]
+      },
+      pricing: {
+        title: 'Pricing Page Redesign ($29 Tier)',
+        metricName: 'Weekly Revenue',
+        unit: '$',
+        interval: 'Week',
+        before: [1150, 1220, 1180, 1290],
+        after: [1640, 1790, 1850, 1920]
+      },
+      seo: {
+        title: 'SEO Comparison Guide Published',
+        metricName: 'Organic Signups',
+        unit: 'number',
+        interval: 'Week',
+        before: [24, 28, 22, 26, 25],
+        after: [31, 39, 46, 52, 58]
+      }
+    };
+
+    const STORAGE_KEY = 'effectstracker_saved_v1';
+    const MAX_FREE_TRACKERS = 3;
+
+    // Initialize app on load
+    window.addEventListener('DOMContentLoaded', () => {
+      syncInputsFromState();
+      renderDataInputs();
+      recalculate();
+      renderSavedTrackers();
+    });
+
+    // Load a demo preset
+    function loadPreset(key) {
+      const preset = PRESETS[key];
+      if (!preset) return;
+
+      state = {
+        id: null,
+        title: preset.title,
+        metricName: preset.metricName,
+        unit: preset.unit,
+        interval: preset.interval,
+        before: [...preset.before],
+        after: [...preset.after]
+      };
+
+      // Update preset button visual active state
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.remove('bg-slate-900', 'text-white', 'border-slate-900');
+        btn.classList.add('bg-white', 'text-slate-700', 'border-gray-200');
+      });
+      const activeBtn = document.getElementById(`preset-btn-${key}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-white', 'text-slate-700', 'border-gray-200');
+        activeBtn.classList.add('bg-slate-900', 'text-white', 'border-slate-900');
+      }
+
+      syncInputsFromState();
+      renderDataInputs();
+      recalculate();
+    }
+
+    // Reset to a clean blank tracker
+    function resetToBlank() {
+      state = {
+        id: null,
+        title: 'New Marketing Campaign',
+        metricName: 'Conversions',
+        unit: 'number',
+        interval: 'Day',
+        before: [10, 12, 11],
+        after: [16, 18, 20]
+      };
+      syncInputsFromState();
+      renderDataInputs();
+      recalculate();
+      showToast('Started a fresh blank tracker');
+    }
+
+    // Push state values to HTML form inputs
+    function syncInputsFromState() {
+      document.getElementById('action-title').value = state.title;
+      document.getElementById('metric-name').value = state.metricName;
+      document.getElementById('metric-unit').value = state.unit;
+      document.getElementById('period-label').value = state.interval;
+    }
+
+    // Render Before & After number inputs
+    function renderDataInputs() {
+      const beforeContainer = document.getElementById('before-inputs-list');
+      const afterContainer = document.getElementById('after-inputs-list');
+      const interval = document.getElementById('period-label').value || 'Day';
+
+      beforeContainer.innerHTML = '';
+      state.before.forEach((val, idx) => {
+        beforeContainer.appendChild(createNumberRow('before', idx, val, `${interval} ${idx + 1}`));
+      });
+
+      afterContainer.innerHTML = '';
+      state.after.forEach((val, idx) => {
+        const dayNum = state.before.length + idx + 1;
+        afterContainer.appendChild(createNumberRow('after', idx, val, `${interval} ${dayNum}`));
+      });
+    }
+
+    // Create a single number input row
+    function createNumberRow(phase, index, value, labelText) {
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-1.5';
+
+      const label = document.createElement('span');
+      label.className = 'text-[11px] font-medium text-slate-500 w-14 shrink-0 truncate';
+      label.textContent = labelText;
+
+      const input = document.createElement('input');
+      input.type = 'number';
+      input.step = 'any';
+      input.value = value;
+      input.className = 'w-full px-2 py-1 text-xs font-medium text-slate-900 bg-white border border-gray-200 rounded focus:outline-none focus:border-slate-900';
+      input.addEventListener('input', (e) => {
+        const parsed = parseFloat(e.target.value);
+        state[phase][index] = isNaN(parsed) ? 0 : parsed;
+        recalculate(false);
+      });
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.title = 'Remove data point';
+      removeBtn.className = 'text-slate-400 hover:text-rose-600 p-1 rounded transition-colors';
+      removeBtn.innerHTML = '&times;';
+      removeBtn.onclick = () => removeDataPoint(phase, index);
+
+      row.appendChild(label);
+      row.appendChild(input);
+      if (state[phase].length > 1) {
+        row.appendChild(removeBtn);
+      }
+
+      return row;
+    }
+
+    // Add a new data point
+    function addDataPoint(phase) {
+      const arr = state[phase];
+      const lastVal = arr.length > 0 ? arr[arr.length - 1] : 0;
+      arr.push(lastVal);
+      renderDataInputs();
+      recalculate();
+    }
+
+    // Remove a data point
+    function removeDataPoint(phase, index) {
+      if (state[phase].length <= 1) return;
+      state[phase].splice(index, 1);
+      renderDataInputs();
+      recalculate();
+    }
+
+    // Bulk paste helper
+    function toggleBulkPaste() {
+      const box = document.getElementById('bulk-paste-box');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        document.getElementById('bulk-before').value = state.before.join(', ');
+        document.getElementById('bulk-after').value = state.after.join(', ');
+      }
+    }
+
+    function applyBulkPaste() {
+      const parseList = (str) => str.split(',')
+        .map(s => parseFloat(s.trim()))
+        .filter(n => !isNaN(n));
+
+      const newBefore = parseList(document.getElementById('bulk-before').value);
+      const newAfter = parseList(document.getElementById('bulk-after').value);
+
+      if (newBefore.length > 0) state.before = newBefore;
+      if (newAfter.length > 0) state.after = newAfter;
+
+      toggleBulkPaste();
+      renderDataInputs();
+      recalculate();
+      showToast('Updated data points');
+    }
+
+    // Format numbers cleanly based on selected unit
+    function formatMetric(num, unit, showSign = false) {
+      const absNum = Math.abs(num);
+      const formatted = absNum >= 100 
+        ? Math.round(absNum).toLocaleString('en-US') 
+        : Number(absNum.toFixed(1)).toLocaleString('en-US');
+
+      const sign = showSign ? (num > 0 ? '+' : num < 0 ? '-' : '') : (num < 0 ? '-' : '');
+
+      if (unit === '$') return `${sign}$${formatted}`;
+      if (unit === '€') return `${sign}€${formatted}`;
+      if (unit === '%') return `${sign}${formatted}%`;
+      return `${sign}${formatted}`;
+    }
+
+    // Core calculation and UI update engine
+    function recalculate(refreshLabels = true) {
+      state.title = document.getElementById('action-title').value.trim() || 'Untitled Action';
+      state.metricName = document.getElementById('metric-name').value.trim() || 'Metric';
+      state.unit = document.getElementById('metric-unit').value;
+      state.interval = document.getElementById('period-label').value;
+
+      if (refreshLabels) {
+        renderDataInputs();
+      }
+
+      const avg = (arr) => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+      const beforeAvg = avg(state.before);
+      const afterAvg = avg(state.after);
+      const diff = afterAvg - beforeAvg;
+      const pctChange = beforeAvg !== 0 ? ((diff / Math.abs(beforeAvg)) * 100) : (afterAvg > 0 ? 100 : 0);
+
+      // Update Headings
+      document.getElementById('display-action-title').textContent = state.title;
+      document.getElementById('display-metric-name').textContent = state.metricName;
+
+      // Update KPI Cards
+      const intervalLower = state.interval.toLowerCase();
+      document.getElementById('kpi-before').textContent = formatMetric(beforeAvg, state.unit);
+      document.getElementById('kpi-before-sub').textContent = `Across ${state.before.length} ${intervalLower}${state.before.length > 1 ? 's' : ''}`;
+
+      document.getElementById('kpi-after').textContent = formatMetric(afterAvg, state.unit);
+      document.getElementById('kpi-after-sub').textContent = `Across ${state.after.length} ${intervalLower}${state.after.length > 1 ? 's' : ''}`;
+
+      const pctFormatted = `${pctChange > 0 ? '+' : ''}${pctChange.toFixed(1)}%`;
+      const absFormatted = `${formatMetric(diff, state.unit, true)} per ${intervalLower} avg`;
+
+      const effectCard = document.getElementById('kpi-effect-card');
+      const effectLabel = document.getElementById('kpi-effect-label');
+      const effectPct = document.getElementById('kpi-effect-pct');
+      const effectAbs = document.getElementById('kpi-effect-abs');
+      const verdictBadge = document.getElementById('verdict-badge');
+      const legendDot = document.getElementById('legend-after-dot');
+
+      effectPct.textContent = pctFormatted;
+      effectAbs.textContent = absFormatted;
+
+      // Color coding based on positive, negative, or neutral impact
+      if (pctChange > 2) {
+        effectCard.className = 'p-4 rounded-xl bg-emerald-50/70 border border-emerald-200';
+        effectLabel.className = 'text-xs font-medium text-emerald-800';
+        effectPct.className = 'mt-1.5 text-2xl font-bold text-emerald-600 tracking-tight';
+        effectAbs.className = 'mt-1 text-[11px] font-medium text-emerald-700';
+        verdictBadge.className = 'self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        verdictBadge.innerHTML = pctChange >= 15 ? '<span>🚀 Strong Positive Effect</span>' : '<span>📈 Positive Lift</span>';
+        legendDot.className = 'w-2.5 h-2.5 rounded-sm bg-emerald-500';
+      } else if (pctChange < -2) {
+        effectCard.className = 'p-4 rounded-xl bg-rose-50/70 border border-rose-200';
+        effectLabel.className = 'text-xs font-medium text-rose-800';
+        effectPct.className = 'mt-1.5 text-2xl font-bold text-rose-600 tracking-tight';
+        effectAbs.className = 'mt-1 text-[11px] font-medium text-rose-700';
+        verdictBadge.className = 'self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200';
+        verdictBadge.innerHTML = '<span>📉 Negative Effect</span>';
+        legendDot.className = 'w-2.5 h-2.5 rounded-sm bg-rose-500';
+      } else {
+        effectCard.className = 'p-4 rounded-xl bg-slate-100/80 border border-gray-200';
+        effectLabel.className = 'text-xs font-medium text-slate-600';
+        effectPct.className = 'mt-1.5 text-2xl font-bold text-slate-800 tracking-tight';
+        effectAbs.className = 'mt-1 text-[11px] font-medium text-slate-500';
+        verdictBadge.className = 'self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-gray-200';
+        verdictBadge.innerHTML = '<span>⚖️ Minimal / Neutral Change</span>';
+        legendDot.className = 'w-2.5 h-2.5 rounded-sm bg-indigo-500';
+      }
+
+      // Plain-English Summary Sentence
+      const directionWord = diff > 0 ? 'increased' : diff < 0 ? 'decreased' : 'stayed flat';
+      const highlightColor = diff > 0 ? 'text-emerald-600' : diff < 0 ? 'text-rose-600' : 'text-slate-700';
+      document.getElementById('plain-summary').innerHTML = `
+        Following <strong class="text-slate-900">${escapeHtml(state.title)}</strong>, your ${escapeHtml(state.metricName.toLowerCase())} ${directionWord} from 
+        <strong class="text-slate-900">${formatMetric(beforeAvg, state.unit)}</strong> to 
+        <strong class="text-slate-900">${formatMetric(afterAvg, state.unit)}</strong> 
+        (<span class="${highlightColor} font-semibold">${pctFormatted}</span>).
+      `;
+
+      renderChart(beforeAvg, afterAvg, pctChange);
+    }
+
+    // Render crisp interactive SVG Bar & Split Marker Chart
+    function renderChart(beforeAvg, afterAvg, pctChange) {
+      const container = document.getElementById('chart-container');
+      const allPoints = [
+        ...state.before.map((v, i) => ({ val: v, phase: 'before', label: `${state.interval} ${i + 1}` })),
+        ...state.after.map((v, i) => ({ val: v, phase: 'after', label: `${state.interval} ${state.before.length + i + 1}` }))
+      ];
+
+      const maxVal = Math.max(...allPoints.map(p => p.val), 1) * 1.18;
+      const svgWidth = 640;
+      const svgHeight = 230;
+      const padLeft = 46;
+      const padRight = 18;
+      const padTop = 24;
+      const padBottom = 30;
+      const plotW = svgWidth - padLeft - padRight;
+      const plotH = svgHeight - padTop - padBottom;
+
+      const count = allPoints.length;
+      const stepX = plotW / count;
+      const barWidth = Math.min(36, Math.max(10, stepX * 0.56));
+
+      const afterColor = pctChange > 2 ? '#10b981' : pctChange < -2 ? '#f43f5e' : '#6366f1';
+      const beforeColor = '#cbd5e1';
+
+      // Horizontal grid lines (3 lines)
+      let gridSvg = '';
+      [0, 0.5, 1].forEach(ratio => {
+        const y = padTop + plotH - ratio * plotH;
+        const val = maxVal * ratio;
+        gridSvg += `
+          <line x1="${padLeft}" y1="${y}" x2="${svgWidth - padRight}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="${ratio === 0 ? '' : '3 3'}" stroke-width="1" />
+          <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif">
+            ${val >= 1000 ? (val / 1000).toFixed(1) + 'k' : Math.round(val)}
+          </text>
+        `;
+      });
+
+      // Bars + X labels
+      let barsSvg = '';
+      allPoints.forEach((pt, idx) => {
+        const barH = Math.max(3, (pt.val / maxVal) * plotH);
+        const x = padLeft + idx * stepX + (stepX - barWidth) / 2;
+        const y = padTop + plotH - barH;
+        const fill = pt.phase === 'before' ? beforeColor : afterColor;
+
+        // Show every label if <= 12 points, else every 2nd label
+        const showLabel = count <= 12 || idx % 2 === 0;
+
+        barsSvg += `
+          <g class="cursor-pointer group" 
+             onmouseenter="showChartTooltip(evt, '${escapeHtml(pt.label)}', '${formatMetric(pt.val, state.unit)}', '${pt.phase}')"
+             onmouseleave="hideChartTooltip()">
+            <rect x="${x}" y="${y}" width="${barWidth}" height="${barH}" rx="4" fill="${fill}" class="transition-opacity duration-150 group-hover:opacity-80" />
+            ${showLabel ? `
+              <text x="${x + barWidth / 2}" y="${svgHeight - 8}" text-anchor="middle" fill="#64748b" font-size="10" font-family="Inter, sans-serif">
+                ${pt.phase === 'before' ? 'B' : 'A'}${pt.phase === 'before' ? idx + 1 : idx - state.before.length + 1}
+              </text>
+            ` : ''}
+          </g>
+        `;
+      });
+
+      // Split Line between Before & After
+      const splitX = padLeft + state.before.length * stepX;
+      const splitLineSvg = `
+        <line x1="${splitX}" y1="${padTop - 8}" x2="${splitX}" y2="${padTop + plotH}" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4 3" />
+        <rect x="${splitX - 34}" y="2" width="68" height="17" rx="4" fill="#0f172a" />
+        <text x="${splitX}" y="13.5" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="600" font-family="Inter, sans-serif">
+          ACTION LIVE
+        </text>
+      `;
+
+      // Average Dashed Reference Lines
+      const beforeAvgY = padTop + plotH - (beforeAvg / maxVal) * plotH;
+      const afterAvgY = padTop + plotH - (afterAvg / maxVal) * plotH;
+
+      const avgLinesSvg = `
+        <line x1="${padLeft}" y1="${beforeAvgY}" x2="${splitX}" y2="${beforeAvgY}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="2 2" />
+        <line x1="${splitX}" y1="${afterAvgY}" x2="${svgWidth - padRight}" y2="${afterAvgY}" stroke="${afterColor}" stroke-width="1.5" stroke-dasharray="2 2" />
+      `;
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${svgWidth} ${svgHeight}" class="w-full h-full overflow-visible">
+          ${gridSvg}
+          ${barsSvg}
+          ${avgLinesSvg}
+          ${splitLineSvg}
+        </svg>
+      `;
+    }
+
+    // Tooltip Handlers
+    function showChartTooltip(evt, label, formattedVal, phase) {
+      const tooltip = document.getElementById('chart-tooltip');
+      const container = document.getElementById('chart-container').parentElement;
+      const rect = container.getBoundingClientRect();
+
+      document.getElementById('tooltip-label').textContent = label;
+      document.getElementById('tooltip-value').textContent = formattedVal;
+      const phaseEl = document.getElementById('tooltip-phase');
+      phaseEl.textContent = phase === 'before' ? 'Before Action' : 'After Action';
+      phaseEl.className = phase === 'before' 
+        ? 'text-[10px] uppercase tracking-wider mt-0.5 text-slate-300' 
+        : 'text-[10px] uppercase tracking-wider mt-0.5 text-emerald-400';
+
+      tooltip.classList.remove('hidden');
+
+      const relX = evt.clientX - rect.left;
+      const relY = evt.clientY - rect.top;
+      tooltip.style.left = `${Math.min(rect.width - 130, Math.max(10, relX - 50))}px`;
+      tooltip.style.top = `${Math.max(8, relY - 68)}px`;
+    }
+
+    function hideChartTooltip() {
+      document.getElementById('chart-tooltip').classList.add('hidden');
+    }
+
+    // Copy Plain Text Summary Report
+    function copySummaryReport() {
+      const avg = (arr) => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+      const beforeAvg = avg(state.before);
+      const afterAvg = avg(state.after);
+      const diff = afterAvg - beforeAvg;
+      const pct = beforeAvg !== 0 ? ((diff / Math.abs(beforeAvg)) * 100) : 0;
+
+      const report = [
+        `📊 EFFECT TRACKER REPORT — EffectsTracker.com`,
+        `Action: ${state.title}`,
+        `Metric: ${state.metricName}`,
+        `• Before Average: ${formatMetric(beforeAvg, state.unit)} (${state.before.length} ${state.interval.toLowerCase()}s)`,
+        `• After Average:  ${formatMetric(afterAvg, state.unit)} (${state.after.length} ${state.interval.toLowerCase()}s)`,
+        `• Net Impact:     ${pct > 0 ? '+' : ''}${pct.toFixed(1)}% (${formatMetric(diff, state.unit, true)} avg)`
+      ].join('\n');
+
+      // Fallback copy method compatible with iframes & all browsers
+      const textArea = document.createElement('textarea');
+      textArea.value = report;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Summary report copied to clipboard!');
+      } catch (err) {
+        showToast('Could not copy report.');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    // ==================== LOCAL STORAGE & FREEMIUM LIMIT (3 FREE) ====================
+    function getSavedTrackers() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCurrentTracker() {
+      const saved = getSavedTrackers();
+
+      // If updating an existing saved tracker
+      if (state.id) {
+        const idx = saved.findIndex(item => item.id === state.id);
+        if (idx !== -1) {
+          saved[idx] = { ...state };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          renderSavedTrackers();
+          showToast('Saved changes to tracker!');
+          return;
+        }
+      }
+
+      // Check Freemium 3-tracker limit
+      if (saved.length >= MAX_FREE_TRACKERS) {
+        openProModal('limit');
+        return;
+      }
+
+      const newTracker = {
+        ...state,
+        id: 'trk_' + Date.now()
+      };
+      state.id = newTracker.id;
+      saved.push(newTracker);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      renderSavedTrackers();
+      showToast(`Saved! (${saved.length}/${MAX_FREE_TRACKERS} free slots used)`);
+    }
+
+    function loadSavedTracker(id) {
+      const saved = getSavedTrackers();
+      const found = saved.find(item => item.id === id);
+      if (!found) return;
+      state = {
+        ...found,
+        before: [...found.before],
+        after: [...found.after]
+      };
+      syncInputsFromState();
+      renderDataInputs();
+      recalculate();
+      showToast(`Loaded "${state.title}"`);
+    }
+
+    function deleteSavedTracker(evt, id) {
+      evt.stopPropagation();
+      let saved = getSavedTrackers();
+      saved = saved.filter(item => item.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      if (state.id === id) state.id = null;
+      renderSavedTrackers();
+      showToast('Removed saved tracker');
+    }
+
+    function renderSavedTrackers() {
+      const saved = getSavedTrackers();
+      document.getElementById('nav-saved-count').textContent = `${saved.length}/${MAX_FREE_TRACKERS}`;
+      document.getElementById('btn-saved-count').textContent = `${saved.length}/${MAX_FREE_TRACKERS}`;
+
+      const bar = document.getElementById('saved-trackers-bar');
+      const list = document.getElementById('saved-trackers-list');
+
+      if (saved.length === 0) {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      list.innerHTML = '';
+
+      saved.forEach(item => {
+        const chip = document.createElement('div');
+        chip.onclick = () => loadSavedTracker(item.id);
+        const isCurrent = state.id === item.id;
+        chip.className = `cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
+          isCurrent 
+            ? 'bg-slate-900 text-white border-slate-900' 
+            : 'bg-slate-50 text-slate-700 border-gray-200 hover:bg-slate-100'
+        }`;
+
+        chip.innerHTML = `
+          <span class="truncate max-w-[160px]">${escapeHtml(item.title)}</span>
+          <button onclick="deleteSavedTracker(event, '${item.id}')" title="Delete" class="opacity-60 hover:opacity-100 ml-1">&times;</button>
+        `;
+        list.appendChild(chip);
+      });
+    }
+
+    function openSavedDrawers() {
+      const saved = getSavedTrackers();
+      if (saved.length === 0) {
+        showToast('No saved trackers yet — click "Save Effect" below!');
+      } else {
+        document.getElementById('live-tool').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // ==================== PRO UPGRADE MODAL ====================
+    function openProModal(source) {
+      const modal = document.getElementById('pro-modal');
+      const title = document.getElementById('pro-modal-title');
+      const desc = document.getElementById('pro-modal-desc');
+
+      if (source === 'limit') {
+        title.textContent = 'You reached your 3 free trackers';
+        desc.innerHTML = `Upgrade to <strong>EffectsTracker Pro ($12/mo)</strong> to save unlimited marketing &amp; product experiments, export white-label client reports, and connect Google Analytics.`;
+      } else {
+        title.textContent = 'Upgrade to EffectsTracker Pro';
+        desc.innerHTML = `Unlock unlimited saved trackers, CSV &amp; PDF exports, and early access to automated Stripe &amp; Google Analytics sync for <strong>$12/month</strong>.`;
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeProModal() {
+      document.getElementById('pro-modal').classList.add('hidden');
+    }
+
+    function handleProSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('pro-email').value;
+      closeProModal();
+      // Replace this with your real Stripe Checkout or Lemon Squeezy URL when ready!
+      showToast(`Thanks ${email}! Redirecting to Pro setup...`);
+    }
+
+    // Toast notification helper
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // Basic HTML escape for user-typed labels
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
