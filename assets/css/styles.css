@@ -1,0 +1,32 @@
+/* EffectsTracker - Global Styles */
+
+:root {
+    --bg-primary: #0b1020;
+    --bg-secondary: #11182b;
+    --bg-card: #171f36;
+    --accent: #8b5cf6;
+    --accent-light: #a78bfa;
+    --text-primary: #f8fafc;
+    --text-secondary: #a5b4cc;
+    --border: #29334d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: Inter, Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
