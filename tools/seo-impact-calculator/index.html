@@ -1,1 +1,353 @@
+<!DOCTYPE html> 
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EffectsTracker — Prove what your SEO work actually did</title>
+<meta name="description" content="Free before-and-after impact calculator for SEO freelancers and agencies. Paste your data, get the lift, a significance test and a client-ready report.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a;-webkit-font-smoothing:antialiased}
+@media print{.no-print{display:none!important}body{background:#fff}#report{border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+
+<header class="no-print sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="#" class="font-semibold text-lg tracking-tight">EffectsTracker<span class="ml-1 text-xs font-medium text-blue-700 bg-blue-50 border border-blue-100 px-1.5 py-0.5 rounded-md">.com</span></a>
+    <nav class="hidden md:flex gap-8 text-sm font-medium text-slate-600">
+      <a href="#tool" class="hover:text-blue-600">Tool</a><a href="#waitlist" class="hover:text-blue-600">Pro</a>
+    </nav>
+    <a href="#waitlist" class="text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg">Join Pro waitlist</a>
+  </div>
+</header>
+
+<section class="no-print bg-white border-b border-slate-200">
+  <div class="max-w-4xl mx-auto px-4 pt-14 pb-14 text-center">
+    <span class="inline-block text-xs font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-full px-3 py-1 mb-5">For SEO freelancers &amp; small agencies</span>
+    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">Prove what your SEO work actually did.</h1>
+    <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">Paste your Search Console or GA4 export, pick the date you shipped the change, and get the lift, an honest significance check and a report you can send to your client.</p>
+    <div class="mt-8">
+      <p class="text-xs font-medium uppercase tracking-wider text-slate-400 mb-3">Try an example</p>
+      <div id="presets" class="flex flex-wrap justify-center gap-2.5"></div>
+    </div>
+  </div>
+</section>
+
+<main id="tool" class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+  <div class="no-print lg:col-span-5 space-y-6">
+    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+      <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">1. The change</span>
+      <div>
+        <label class="block text-xs font-medium text-slate-700 mb-1.5" for="title">What did you change or launch?</label>
+        <input id="title" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600" placeholder="e.g. Rewrote title tags on 40 pages">
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="col-span-2">
+          <label class="block text-xs font-medium text-slate-700 mb-1.5" for="metric">Metric</label>
+          <input id="metric" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600" placeholder="e.g. Organic clicks">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1.5" for="unit">Unit</label>
+          <select id="unit" class="w-full px-2 py-2 text-sm border border-slate-200 rounded-lg bg-white"><option value="number">123</option><option value="$">$</option><option value="€">€</option><option value="%">%</option></select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-slate-700 mb-1.5" for="interval">Interval</label>
+        <select id="interval" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white"><option>Day</option><option>Week</option><option>Month</option></select>
+      </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+      <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">2. Your numbers</span>
+      <div class="p-3.5 bg-blue-50/60 border border-blue-100 rounded-lg space-y-2.5">
+        <p class="text-xs font-semibold text-blue-900">Paste an export (date, value per line)</p>
+        <textarea id="csv" rows="4" class="w-full px-3 py-2 text-xs font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600" placeholder="2026-10-01, 412&#10;2026-10-08, 398&#10;2026-10-15, 430"></textarea>
+        <div class="flex items-end gap-2">
+          <div class="flex-1">
+            <label class="block text-[11px] font-medium text-slate-600 mb-1" for="act-date">Change went live on</label>
+            <input id="act-date" type="date" class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md bg-white">
+          </div>
+          <button onclick="applyCsv()" class="px-3 py-2 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md">Split before / after</button>
+        </div>
+      </div>
+      <p class="text-xs text-slate-500">Or type the numbers directly (comma or new line):</p>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" for="before">Before</label>
+          <textarea id="before" rows="5" class="w-full px-2.5 py-2 text-xs font-mono border border-slate-200 rounded-lg bg-slate-50 focus:outline-none focus:border-blue-600"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-emerald-800 mb-1" for="after">After</label>
+          <textarea id="after" rows="5" class="w-full px-2.5 py-2 text-xs font-mono border border-emerald-200 rounded-lg bg-emerald-50/50 focus:outline-none focus:border-emerald-600"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lg:col-span-7">
+    <div id="report" class="bg-white border border-slate-200 rounded-xl p-5 sm:p-7 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100">
+        <div>
+          <p class="text-xs font-medium text-slate-400 mb-1">IMPACT REPORT • <span id="r-metric" class="text-slate-600"></span></p>
+          <h3 id="r-title" class="text-xl font-bold tracking-tight"></h3>
+        </div>
+        <span id="badge" class="self-start sm:self-center px-3 py-1.5 rounded-full text-xs font-semibold border"></span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="text-xs font-medium text-slate-600">Before average</p><p id="k-before" class="mt-1.5 text-2xl font-bold"></p><p id="k-before-n" class="mt-1 text-[11px] text-slate-400"></p></div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="text-xs font-medium text-slate-600">After average</p><p id="k-after" class="mt-1.5 text-2xl font-bold"></p><p id="k-after-n" class="mt-1 text-[11px] text-slate-400"></p></div>
+        <div id="k-card" class="p-4 rounded-xl border"><p class="text-xs font-medium">Net effect</p><p id="k-pct" class="mt-1.5 text-2xl font-bold"></p><p id="k-abs" class="mt-1 text-[11px] font-medium"></p></div>
+      </div>
+
+      <div class="mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200">
+        <p class="text-xs font-semibold text-slate-700">Is this real or just noise?</p>
+        <p id="stat-line" class="mt-1.5 text-sm text-slate-800"></p>
+        <p id="stat-note" class="mt-1 text-xs text-slate-500"></p>
+      </div>
+
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-semibold text-slate-700">Before vs. after</span>
+        <span class="text-xs text-slate-500"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-slate-400 align-middle"></span> Before <span id="dot-after" class="inline-block w-2.5 h-2.5 rounded-sm align-middle ml-2"></span> After</span>
+      </div>
+      <div id="chart" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3"></div>
+
+      <p id="summary" class="mt-5 text-sm text-slate-600 leading-relaxed"></p>
+      <p class="mt-4 text-[11px] text-slate-400">Made with EffectsTracker.com · Compares averages only; it does not correct for seasonality or other changes made at the same time.</p>
+
+      <div class="no-print mt-5 pt-5 border-t border-slate-100 flex flex-wrap gap-2.5">
+        <button onclick="copyReport()" class="px-4 py-2.5 rounded-lg text-xs font-medium bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-700">Copy summary</button>
+        <button onclick="shareLink()" class="px-4 py-2.5 rounded-lg text-xs font-medium text-white bg-blue-600 hover:bg-blue-700">Copy share link</button>
+        <button onclick="window.print()" class="px-4 py-2.5 rounded-lg text-xs font-medium bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-700">Print / save as PDF</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section id="waitlist" class="no-print border-t border-slate-200 bg-white py-16">
+  <div class="max-w-xl mx-auto px-4 text-center">
+    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Pro — coming soon</span>
+    <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight">Want this connected to your data?</h2>
+    <p class="mt-3 text-sm sm:text-base text-slate-600">Planned for Pro: unlimited saved reports, white-label PDFs, live client links, and Search Console / GA4 import. Join the waitlist and tell us what you'd need first.</p>
+    <form onsubmit="joinWaitlist(event)" class="mt-6 space-y-3 text-left">
+      <input id="wl-email" type="email" required placeholder="you@agency.com" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600">
+      <input id="wl-need" maxlength="200" placeholder="What would you want it to do? (optional)" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600">
+      <button class="w-full py-2.5 rounded-lg text-sm font-medium text-white bg-blue-600 hover:bg-blue-700">Join the waitlist</button>
+    </form>
+    <p class="mt-3 text-[11px] text-slate-400">One email when Pro opens. No spam.</p>
+  </div>
+</section>
+
+<footer class="no-print border-t border-slate-200 py-8 text-center text-xs text-slate-500">&copy; <span id="yr"></span> EffectsTracker.com</footer>
+
+<div id="toast" class="no-print fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg"></div>
+
+<script>
+// ===== CONFIG: fill these in to connect the waitlist (table SQL is in the chat) =====
+const SUPABASE_URL = '';      // e.g. https://xxxx.supabase.co
+const SUPABASE_KEY = '';      // anon public key
+
+const PRESETS = {
+  titles: {label:'✍️ Title tag rewrite', title:'Rewrote title tags on 40 pages', metric:'Weekly organic clicks', unit:'number', interval:'Week', before:[412,398,430,405,421], after:[455,490,512,534,528]},
+  guide:  {label:'📈 SEO guide published', title:'Published comparison guide', metric:'Organic signups', unit:'number', interval:'Week', before:[24,28,22,26,25], after:[31,39,46,52,58]},
+  links:  {label:'🔗 Internal linking sprint', title:'Internal linking sprint', metric:'Weekly organic sessions', unit:'number', interval:'Week', before:[1150,1220,1180,1290], after:[1240,1195,1310,1260]}
+};
+let state = {...PRESETS.titles, before:[...PRESETS.titles.before], after:[...PRESETS.titles.after]};
+const $ = id => document.getElementById(id);
+const nums = s => s.split(/[\s,;]+/).map(parseFloat).filter(n => !isNaN(n));
+const avg = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : 0;
+const vr = a => { const m = avg(a); return a.length > 1 ? a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1) : 0; };
+
+function fmt(n, unit, sign) {
+  const a = Math.abs(n), f = a >= 100 ? Math.round(a).toLocaleString('en-US') : Number(a.toFixed(1)).toLocaleString('en-US');
+  const s = n < 0 ? '-' : (sign && n > 0 ? '+' : '');
+  return unit === '$' ? `${s}$${f}` : unit === '€' ? `${s}€${f}` : unit === '%' ? `${s}${f}%` : `${s}${f}`;
+}
+
+// ===== Statistics: Welch's t-test (no libraries) =====
+function lg(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.001208650973866179,-0.000005395239384953];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(let j=0;j<6;j++)s+=c[j]/++y;return -t+Math.log(2.5066282746310005*s/x)}
+function bcf(a,b,x){const F=1e-300;const qab=a+b,qap=a+1,qam=a-1;let c=1,d=1-qab*x/qap;if(Math.abs(d)<F)d=F;d=1/d;let h=d;for(let m=1;m<=200;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<F)d=F;c=1+aa/c;if(Math.abs(c)<F)c=F;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<F)d=F;c=1+aa/c;if(Math.abs(c)<F)c=F;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}return h}
+function ib(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lg(a+b)-lg(a)-lg(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*bcf(a,b,x)/a:1-bt*bcf(b,a,1-x)/b}
+const pTwo = (t, df) => ib(df/(df+t*t), df/2, .5);
+function tCrit(df){let lo=0,hi=200;for(let i=0;i<60;i++){const mid=(lo+hi)/2;pTwo(mid,df)>0.05?lo=mid:hi=mid}return (lo+hi)/2}
+function welch(b, a) {
+  if (b.length < 3 || a.length < 3) return null;
+  const v1 = vr(b)/b.length, v2 = vr(a)/a.length, diff = avg(a)-avg(b), se = Math.sqrt(v1+v2);
+  if (se === 0) return {p: diff === 0 ? 1 : 0, lo: diff, hi: diff};
+  const df = (v1+v2)**2 / (v1**2/(b.length-1) + v2**2/(a.length-1));
+  const p = pTwo(Math.abs(diff/se), df), tc = tCrit(df);
+  return {p, lo: diff - tc*se, hi: diff + tc*se};
+}
+
+// ===== Render =====
+const TONES = {
+  pos: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  neg: 'bg-red-50 text-red-700 border-red-200',
+  neu: 'bg-slate-100 text-slate-700 border-slate-200'
+};
+function render() {
+  const {before:b, after:a, unit, interval} = state, iv = interval.toLowerCase();
+  const mB = avg(b), mA = avg(a), diff = mA - mB, pct = mB !== 0 ? diff/Math.abs(mB)*100 : 0;
+  const w = welch(b, a);
+  let tone = 'neu', label = '⚖️ Not conclusive';
+  if (!w) label = '🧪 Need 3+ points per side';
+  else if (w.p < 0.05 && diff > 0) { tone = 'pos'; label = '🚀 Significant increase'; }
+  else if (w.p < 0.05 && diff < 0) { tone = 'neg'; label = '📉 Significant decrease'; }
+
+  $('r-title').textContent = state.title;
+  $('r-metric').textContent = state.metric;
+  $('badge').className = 'self-start sm:self-center px-3 py-1.5 rounded-full text-xs font-semibold border ' + TONES[tone];
+  $('badge').textContent = label;
+  $('k-before').textContent = fmt(mB, unit);
+  $('k-after').textContent = fmt(mA, unit);
+  $('k-before-n').textContent = `Across ${b.length} ${iv}${b.length === 1 ? '' : 's'}`;
+  $('k-after-n').textContent = `Across ${a.length} ${iv}${a.length === 1 ? '' : 's'}`;
+  $('k-card').className = 'p-4 rounded-xl border ' + TONES[tone];
+  $('k-pct').textContent = (pct > 0 ? '+' : '') + pct.toFixed(1) + '%';
+  $('k-abs').textContent = `${fmt(diff, unit, true)} per ${iv} avg`;
+  $('dot-after').style.background = tone === 'pos' ? '#059669' : tone === 'neg' ? '#dc2626' : '#2563eb';
+
+  if (!w) {
+    $('stat-line').textContent = 'Add at least 3 data points before and after to run a significance test.';
+    $('stat-note').textContent = 'With very few points, any difference could be chance.';
+  } else {
+    const pTxt = w.p < 0.001 ? 'p < 0.001' : 'p = ' + w.p.toFixed(3);
+    $('stat-line').textContent = (w.p < 0.05 ? 'Unlikely to be chance' : 'Could easily be chance') + ` (${pTxt}). 95% range of the real difference: ${fmt(w.lo, unit, true)} to ${fmt(w.hi, unit, true)} per ${iv}.`;
+    $('stat-note').textContent = w.p < 0.05 ? 'Still check that nothing else changed in the same period.' : 'Try a longer before/after period before claiming a result.';
+  }
+
+  const dir = diff > 0 ? 'increased' : diff < 0 ? 'decreased' : 'stayed flat';
+  $('summary').textContent = `Following "${state.title}", average ${state.metric.toLowerCase()} ${dir} from ${fmt(mB, unit)} to ${fmt(mA, unit)} (${(pct > 0 ? '+' : '') + pct.toFixed(1)}%).`;
+  drawChart(b, a, mB, mA, tone);
+}
+
+function drawChart(b, a, mB, mA, tone) {
+  const all = [...b, ...a], W = 640, H = 220, pl = 44, pr = 12, pt = 24, pb = 24;
+  const pw = W-pl-pr, ph = H-pt-pb, n = all.length, sx = pw/n, bw = Math.min(36, Math.max(6, sx*.6));
+  const mx = Math.max(...all, 1)*1.15, col = tone === 'pos' ? '#059669' : tone === 'neg' ? '#dc2626' : '#2563eb';
+  const Y = v => pt + ph - Math.max(0, v)/mx*ph;
+  let s = '';
+  [0, .5, 1].forEach(r => { const y = pt+ph-r*ph, v = mx*r;
+    s += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#e2e8f0" ${r ? 'stroke-dasharray="3 3"' : ''}/><text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#94a3b8">${v >= 1000 ? (v/1000).toFixed(1)+'k' : Math.round(v)}</text>`; });
+  all.forEach((v, i) => { const isB = i < b.length, x = pl+i*sx+(sx-bw)/2, y = Y(v);
+    s += `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(2, pt+ph-y)}" rx="3" fill="${isB ? '#94a3b8' : col}"><title>${state.interval} ${i+1}: ${fmt(v, state.unit)}</title></rect>`; });
+  const sp = pl + b.length*sx;
+  s += `<line x1="${sp}" y1="${pt-6}" x2="${sp}" y2="${pt+ph}" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="${sp-38}" y="2" width="76" height="16" rx="4" fill="#2563eb"/><text x="${sp}" y="13.5" text-anchor="middle" font-size="9" font-weight="600" fill="#fff">CHANGE LIVE</text>
+    <line x1="${pl}" y1="${Y(mB)}" x2="${sp}" y2="${Y(mB)}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="2 2"/>
+    <line x1="${sp}" y1="${Y(mA)}" x2="${W-pr}" y2="${Y(mA)}" stroke="${col}" stroke-width="1.5" stroke-dasharray="2 2"/>`;
+  $('chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-56" style="font-family:Inter,sans-serif">${s}</svg>`;
+}
+
+// ===== Inputs =====
+function fillInputs() {
+  $('title').value = state.title; $('metric').value = state.metric; $('unit').value = state.unit; $('interval').value = state.interval;
+  $('before').value = state.before.join(', '); $('after').value = state.after.join(', ');
+}
+function readInputs() {
+  state.title = $('title').value.trim() || 'Untitled change';
+  state.metric = $('metric').value.trim() || 'Metric';
+  state.unit = $('unit').value; state.interval = $('interval').value;
+  state.before = nums($('before').value); state.after = nums($('after').value);
+  render();
+}
+['title','metric','unit','interval','before','after'].forEach(id => $(id).addEventListener('input', readInputs));
+
+function loadPreset(k) {
+  const p = PRESETS[k]; state = {...p, before:[...p.before], after:[...p.after]};
+  fillInputs(); render(); markPreset(k);
+}
+function markPreset(k) {
+  document.querySelectorAll('#presets button').forEach(btn => {
+    const on = btn.dataset.k === k;
+    btn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border transition-all ' + (on ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-300');
+  });
+}
+
+function applyCsv() {
+  const d = Date.parse($('act-date').value);
+  if (isNaN(d)) return toast('Pick the date your change went live first');
+  const rows = $('csv').value.split('\n').map(l => {
+    const p = l.split(/[,;\t]/).map(s => s.trim().replace(/^"|"$/g, ''));
+    return {t: Date.parse(p[0]), v: parseFloat(p[p.length-1])};
+  }).filter(r => !isNaN(r.t) && !isNaN(r.v)).sort((x, y) => x.t - y.t);
+  const b = rows.filter(r => r.t < d).map(r => r.v), a = rows.filter(r => r.t >= d).map(r => r.v);
+  if (!b.length || !a.length) return toast('Need rows both before and after that date (format: 2026-10-01, 412)');
+  state.before = b; state.after = a; fillInputs(); render();
+  toast(`Split into ${b.length} before and ${a.length} after`);
+}
+
+// ===== Sharing =====
+function copy(text, msg) {
+  const done = () => toast(msg);
+  if (navigator.clipboard) return navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+  fallbackCopy(text, done);
+}
+function fallbackCopy(text, done) {
+  const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;left:-9999px';
+  document.body.appendChild(t); t.select();
+  try { document.execCommand('copy'); done(); } catch { toast('Could not copy'); }
+  t.remove();
+}
+function shareLink() {
+  const data = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+  copy(location.origin + location.pathname + '?r=' + encodeURIComponent(data), 'Share link copied');
+}
+function copyReport() {
+  const mB = avg(state.before), mA = avg(state.after), d = mA - mB, p = mB ? d/Math.abs(mB)*100 : 0, w = welch(state.before, state.after);
+  copy([
+    `EFFECT REPORT — EffectsTracker.com`, `Change: ${state.title}`, `Metric: ${state.metric}`,
+    `Before avg: ${fmt(mB, state.unit)} (${state.before.length} pts)`, `After avg: ${fmt(mA, state.unit)} (${state.after.length} pts)`,
+    `Net effect: ${(p > 0 ? '+' : '') + p.toFixed(1)}% (${fmt(d, state.unit, true)})`,
+    w ? `Significance: ${w.p < 0.001 ? 'p < 0.001' : 'p = ' + w.p.toFixed(3)} (${w.p < 0.05 ? 'unlikely to be chance' : 'could be chance'})` : `Significance: not enough data`
+  ].join('\n'), 'Summary copied');
+}
+function loadFromUrl() {
+  try {
+    const r = new URLSearchParams(location.search).get('r'); if (!r) return false;
+    const s = JSON.parse(decodeURIComponent(escape(atob(r))));
+    if (!Array.isArray(s.before) || !Array.isArray(s.after)) return false;
+    state = {title:String(s.title||''), metric:String(s.metric||''), unit:['number','$','€','%'].includes(s.unit) ? s.unit : 'number',
+      interval:['Day','Week','Month'].includes(s.interval) ? s.interval : 'Week', before:s.before.map(Number).filter(n=>!isNaN(n)), after:s.after.map(Number).filter(n=>!isNaN(n))};
+    return true;
+  } catch { return false; }
+}
+
+// ===== Waitlist =====
+async function joinWaitlist(e) {
+  e.preventDefault();
+  const email = $('wl-email').value.trim(), need = $('wl-need').value.trim();
+  if (!SUPABASE_URL) {
+    try { const l = JSON.parse(localStorage.getItem('et_waitlist') || '[]'); l.push({email, need}); localStorage.setItem('et_waitlist', JSON.stringify(l)); } catch {}
+    return toast('Waitlist not connected yet — saved in this browser only');
+  }
+  try {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/waitlist', {
+      method: 'POST',
+      headers: {apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal'},
+      body: JSON.stringify({email, need, source: 'site'})
+    });
+    if (!r.ok && r.status !== 409) throw new Error(r.status);
+    toast("You're on the list!"); e.target.reset();
+  } catch { toast('Something went wrong — please try again'); }
+}
+
+let tt;
+function toast(m) {
+  const t = $('toast'); t.textContent = m; t.classList.remove('translate-y-20', 'opacity-0');
+  clearTimeout(tt); tt = setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 3200);
+}
+
+// ===== Init =====
+$('yr').textContent = new Date().getFullYear();
+$('presets').innerHTML = Object.entries(PRESETS).map(([k, p]) => `<button data-k="${k}" onclick="loadPreset('${k}')">${p.label}</button>`).join('');
+const shared = loadFromUrl();
+fillInputs(); render(); markPreset(shared ? '' : 'titles');
+</script>
+</body>
+</html>
 
