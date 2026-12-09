@@ -509,3 +509,36 @@ p {
         flex-direction: column;
     }
 }
+
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        position: relative;
+    }
+
+    .nav-links.open {
+        display: flex;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 20px;
+        background: #11182b;
+        border: 1px solid #29334d;
+        border-radius: 0 0 12px 12px;
+    }
+
+    .nav-links.open li a {
+        display: block;
+        padding: 13px 0;
+        font-size: 14px;
+    }
+
+}
+
